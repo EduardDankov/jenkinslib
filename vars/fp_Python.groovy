@@ -1,5 +1,5 @@
 def call(Map config) {
-    if (!config || config) {
+    if (!config || config.isEmpty()) {
         throw new IllegalArgumentException('Pipeline config is empty.')
     }
 
