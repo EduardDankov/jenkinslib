@@ -10,7 +10,7 @@ class BranchCheckoutStage implements Serializable {
     void run(String owner, String repo, String branch) {
         this.script.stage('Checkout') {
             this.script.echo "Running Checkout stage"
-            checkout([
+            this.script.checkout([
                 $class: 'GitSCM',
                 branches: [[name: "*/${branch}"]],
                 userRemoteConfigs: [[
