@@ -8,12 +8,12 @@ class DockerUtils implements Serializable {
     }
 
     def forcePruneStoppedContainers(Integer hoursUnused) {
-        def stdOut = this.script?.sh script: "docker container prune --force --filter \\'until=${hoursUnused}h\\'", returnStdout: true
+        def stdOut = this.script?.sh script: "docker container prune --force --filter until=${hoursUnused}h", returnStdout: true
         this.script?.echo "forcePruneStoppedContainers finished: ${stdOut}"
     }
 
     def forcePruneUnusedImages(Integer hoursUnused) {
-        def stdOut = this.script?.sh script: "docker image prune -a --force --filter \\'until=${hoursUnused}h\\'", returnStdout: true
+        def stdOut = this.script?.sh script: "docker image prune -a --force --filter until=${hoursUnused}h", returnStdout: true
         this.script?.echo "forcePruneUnusedImages finished: ${stdOut}"
     }
 
@@ -41,7 +41,7 @@ class DockerUtils implements Serializable {
     }
 
     def forceRemoveUnusedNetworks(Integer hoursUnused) {
-        def stdOut = this.script?.sh script: "docker network prune --force --filter \\'until=${hoursUnused}h\\'", returnStdout: true
+        def stdOut = this.script?.sh script: "docker network prune --force --filter until=${hoursUnused}h", returnStdout: true
         this.script?.echo "forceRemoveUnusedNetworks finished: ${stdOut}"
     }
 }
