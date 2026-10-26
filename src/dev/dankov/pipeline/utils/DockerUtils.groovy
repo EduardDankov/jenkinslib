@@ -23,7 +23,7 @@ class DockerUtils implements Serializable {
             xargs -r docker container inspect | 
             jq -r 'limit(1000; .[] | 
             select((.State.StartedAt | 
-            sub('\\\\.[0-9]+Z$'; 'Z') | 
+            sub('\\\\.[0-9]+Z\$'; 'Z') | 
             fromdateiso8601) < (now - 3600 * ${hoursUnused})) | .Id)' | 
             xargs -r docker container rm -f
         """, returnStdout: true
