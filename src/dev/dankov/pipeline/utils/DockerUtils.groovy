@@ -44,17 +44,26 @@ class DockerUtils implements Serializable {
     def healthCheck() {
         def stdOut = this.script?.sh(
             script: '''#!/bin/bash
-                cat .container_port > $APP_PORT
-                curl http://127.0.0.1:$APP_PORT/health > $HEALTH_RESPONSE
-                if [ $HEALTH_RESPONSE -eq "{\"status\":\"ok\"} ]; then
-                    echo "Status OK"
-                    echo $HEALTH_RESPONSE
-                    exit 0
-                else
-                    echo "Not OK"
-                    echo $HEALTH_RESPONSE
-                    exit 1
-                fi
+                APP_PORT=$(cat .container_port)
+                
+                MAX_RETRIES=15
+                SLEEP_SECONDS=2
+                
+                for (( i=1; i<=MAX_RETRIES; i++ )); do
+                    HEALTH_RESPONSE=$(curl -s http://127.0.0.1:$APP_PORT/health || true)
+                    
+                    if [ "$HEALTH_RESPONSE" = '{"status":"ok"}' ]; then
+                        echo "Status OK"
+                        echo "$HEALTH_RESPONSE"
+                        exit 0
+                    fi
+                    
+                    echo "Attempt $i: Not OK. Response was: $HEALTH_RESPONSE. Retrying in $SLEEP_SECONDS seconds..."
+                    sleep $SLEEP_SECONDS
+                done
+                
+                echo "Health check failed after $((MAX_RETRIES * SLEEP_SECONDS)) seconds."
+                exit 1
             ''',
             returnStdout: true
         )
