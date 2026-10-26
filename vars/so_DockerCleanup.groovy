@@ -7,6 +7,7 @@ def call(Map config) {
         agent any
 
         options {
+            buildDiscarder(logRotator(numToKeepStr: 10))
             disableResume()
             disableConcurrentBuilds()
             timeout(time: 1, unit: 'MINUTES')
