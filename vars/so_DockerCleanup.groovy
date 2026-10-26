@@ -1,9 +1,13 @@
 import dev.dankov.pipeline.utils.DockerUtils
 import dev.dankov.pipeline.dto.DockerCleanupConfig
 
-def call(DockerCleanupConfig config) {
+def call(Map config) {
     if (!config) {
         throw new IllegalArgumentException('Pipeline config is empty.')
+    }
+
+    if (!config.limitHours || config.limitHours < 0) {
+        throw new IllegalArgumentException('Pipeline hour limit is invalid (req: >=0).')
     }
 
     def dockerUtils = new DockerUtils(this)
