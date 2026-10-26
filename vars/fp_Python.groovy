@@ -8,8 +8,6 @@ def call(Map config) {
 
     RunMode RUN_MODE = RunMode.fromString(config?.runMode)
 
-    Double MIN_LINT_SCORE = config?.minLintScore ?: 9.0
-
     String BUILD_TAG = UUID.randomUUID().toString()
 
     node {
@@ -25,12 +23,12 @@ def call(Map config) {
                 case RunMode.FULL:
                     echo "Running full scenario"
                     new PoetrySetupStage(this).run()
-                    new LintStage(this).run(MIN_LINT_SCORE)
+                    new LintStage(this).run()
                     break
                 case RunMode.LINT:
                     echo "Running lint scenario"
                     new PoetrySetupStage(this).run()
-                    new LintStage(this).run(MIN_LINT_SCORE)
+                    new LintStage(this).run()
                     break
                 case RunMode.BUILD:
                     echo "Running build scenario"
