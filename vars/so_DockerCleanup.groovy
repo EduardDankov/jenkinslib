@@ -1,19 +1,44 @@
 import dev.dankov.pipeline.utils.DockerUtils
 
 def call(Map config) {
-    if (!config) {
-        throw new IllegalArgumentException('Pipeline config is empty.')
+    def dockerUtils = null
+
+    pipeline {
+        agent any
+
+        options {
+            disableResume()
+            disableConcurrentBuilds()
+            timeout(time: 1, unit: 'MINUTES')
+        }
+
+        stages {
+            stage ('Initialization') {
+                steps {
+                    script {
+                        if (!config) {
+                            throw new IllegalArgumentException('Pipeline config is empty.')
+                        }
+
+                        if (!config.limitHours || config.limitHours < 0) {
+                            throw new IllegalArgumentException('Pipeline hour limit is invalid (req: >=0).')
+                        }
+
+                        dockerUtils = new DockerUtils(this)
+                    }
+                }
+            }
+            stage ('Cleanup') {
+                steps {
+                    script {
+                        dockerUtils.forceRemoveLongRunningContainers(config.limitHours)
+                        dockerUtils.forcePruneStoppedContainers(config.limitHours)
+                        dockerUtils.forcePruneUnusedImages(config.limitHours)
+                        dockerUtils.forceRemoveUnusedNetworks(config.limitHours)
+                        dockerUtils.forcePruneAnonymousVolumes()
+                    }
+                }
+            }
+        }
     }
-
-    if (!config.limitHours || config.limitHours < 0) {
-        throw new IllegalArgumentException('Pipeline hour limit is invalid (req: >=0).')
-    }
-
-    def dockerUtils = new DockerUtils(this)
-
-    dockerUtils.forceRemoveLongRunningContainers(config.limitHours)
-    dockerUtils.forcePruneStoppedContainers(config.limitHours)
-    dockerUtils.forcePruneUnusedImages(config.limitHours)
-    dockerUtils.forceRemoveUnusedNetworks(config.limitHours)
-    dockerUtils.forcePruneAnonymousVolumes()
 }
