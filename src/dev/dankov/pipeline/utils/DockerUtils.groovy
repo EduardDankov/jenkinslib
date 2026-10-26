@@ -46,16 +46,33 @@ class DockerUtils implements Serializable {
     }
 
     def stopAndDeleteContainerByLabel(String label) {
-        def stdOut = this.script?.sh(
-            script: '''
-                CONTAINER_ID=$(docker ps -aq --filter label=''' + label + ''')
+        this.script?.withEnv(["TARGET_LABEL=${label}"]) {
+            def stdOut = this.script.sh(
+                script: '''#!/bin/sh
+                    set +x
 
-                if [ -n $CONTAINER_ID ]; then
-                    docker rm -f $CONTAINER_ID
-                fi
-            ''',
-            returnStdout: true
-        )
-        this.script?.echo "stopAndDeleteContainerByLabel finished: ${stdOut}"
+                    CONTAINER_IDS=$(docker ps -aq --filter "label=${TARGET_LABEL}" 2>/dev/null)
+                    if [ $? -ne 0 ]; then
+                        echo "ERROR: Failed to query Docker daemon for label '${TARGET_LABEL}'."
+                        exit 1
+                    fi
+
+                    if [ -z "${CONTAINER_IDS}" ]; then
+                        echo "No containers found for label '${TARGET_LABEL}'."
+                        exit 0
+                    fi
+
+                    if OUTPUT=$(docker rm -f ${CONTAINER_IDS} 2>/dev/null); then
+                        echo "Removed container(s): $(echo ${OUTPUT} | tr '\\n' ' ')"
+                    else
+                        echo "ERROR: Failed to delete container(s) for label '${TARGET_LABEL}'."
+                        exit 1
+                    fi
+                ''',
+                returnStdout: true
+            ).trim()
+
+            this.script.echo "stopAndDeleteContainerByLabel: ${stdOut}"
+        }
     }
 }
