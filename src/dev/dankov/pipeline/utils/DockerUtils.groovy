@@ -55,9 +55,10 @@ class DockerUtils implements Serializable {
                     echo $HEALTH_RESPONSE
                     exit 1
                 fi
-            '''
-            this.script?.echo "healthCheck finished: ${stdOut}"
+            ''',
+            returnStdout: true
         )
+        this.script?.echo "healthCheck finished: ${stdOut}"
     }
 
     def forcePruneStoppedContainers(Integer hoursUnused) {
