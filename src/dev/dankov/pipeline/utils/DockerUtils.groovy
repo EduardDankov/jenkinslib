@@ -18,15 +18,20 @@ class DockerUtils implements Serializable {
     }
 
     def forceRemoveLongRunningContainers(Integer hoursUnused) {
-        def stdOut = this.script?.sh script: """
-            docker container ps -q | 
-            xargs -r docker container inspect | 
-            jq -r \\'limit(1000; .[] | 
-            select((.State.StartedAt | 
-            sub(\\'\\\\.[0-9]+Z\$\\'; \\'Z\\') | 
-            fromdateiso8601) < (now - 3600 * ${hoursUnused})) | .Id)\\' | 
-            xargs -r docker container rm -f
-        """, returnStdout: true
+        def stdOut = this.script?.sh(
+            script: '''
+                docker container ps -q |
+                xargs -r docker container inspect |
+                jq -r --argjson hours ''' + hoursUnused + ''' '
+                    limit(1000; .[] |
+                    select((.State.StartedAt |
+                    sub("\\.[0-9]+Z$"; "Z") |
+                    fromdateiso8601) < (now - 3600 * $hours)) | .Id)
+                ' |
+                xargs -r docker container rm -f
+            ''',
+            returnStdout: true
+        )
         this.script?.echo "forceRemoveLongRunningContainers finished: ${stdOut}"
     }
 
