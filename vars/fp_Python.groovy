@@ -1,5 +1,4 @@
 import dev.dankov.pipeline.pipe.RunMode
-import dev.dankov.pipeline.utils.DockerUtils
 import dev.dankov.pipeline.stage.*
 
 def call(Map config) {
