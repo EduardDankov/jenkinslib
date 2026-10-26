@@ -1,11 +1,22 @@
 package dev.dankov.pipeline.pipe
 
 enum RunMode {
-    MODE_1 = '1',
-    MODE_2 = '2',
-    MODE_12 = '12'
+    MODE_1('1'),
+    MODE_2('2'),
+    MODE_12('12')
 
-    static RunMode valueOf(String mode) {
-        values().find { it.name == mode }
+    private final String mode
+    private static final RunMode[] VALUES = values()
+
+    RunMode(String mode) {
+        this.mode = mode
+    }
+
+    public static RunMode valueOf(String mode) {
+        for (RunMode runMode : VALUES) {
+            if (runMode.mode == mode) {
+                return runMode
+            }
+        }
     }
 }
