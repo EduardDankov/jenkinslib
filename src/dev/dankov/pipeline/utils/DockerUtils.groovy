@@ -44,4 +44,18 @@ class DockerUtils implements Serializable {
         def stdOut = this.script?.sh script: "docker network prune --force --filter until=${hoursUnused}h", returnStdout: true
         this.script?.echo "forceRemoveUnusedNetworks finished: ${stdOut}"
     }
+
+    def stopAndDeleteContainerByLabel(String label) {
+        def stdOut = this.script?.sh(
+            script: '''
+                CONTAINER_ID=$(docker ps -aq --filter label=''' + label + ''')
+
+                if [ -n $CONTAINER_ID ]; then
+                    docker rm -f $CONTAINER_ID
+                fi
+            ''',
+            returnStdout: true
+        )
+        this.script?.echo "stopAndDeleteContainerByLabel finished: ${stdOut}"
+    }
 }

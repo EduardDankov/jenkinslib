@@ -1,9 +1,12 @@
 package dev.dankov.pipeline.pipe
 
 enum RunMode {
-    MODE_1('1'),
-    MODE_2('2'),
-    MODE_12('12')
+    FULL('full'),
+    LINT('lint'),
+    BUILD('build'),
+    HEALTH('health'),
+    UNIT('unit'),
+    INTEGRATION('integration'),
 
     private final String mode
     private static final RunMode[] VALUES = values()
