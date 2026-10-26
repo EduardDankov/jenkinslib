@@ -9,7 +9,7 @@ class LintStage implements Serializable {
         this.script = script
     }
 
-    void run(Integer minScore) {
+    void run(Double minScore) {
         this.script.stage('Lint') {
             this.script.echo "Running Lint, minimal score: ${minScore}"
             def stdOut = this.script.sh script: 'poetry run poe lint', returnStdout: true

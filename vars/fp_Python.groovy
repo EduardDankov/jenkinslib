@@ -2,15 +2,15 @@ import dev.dankov.pipeline.pipe.RunMode
 import dev.dankov.pipeline.stage.*
 
 def call(Map config) {
-    def OWNER = config?.owner
-    def REPOSITORY = config?.repository
-    def BRANCH = config?.branch
+    String OWNER = config?.owner
+    String REPOSITORY = config?.repository
+    String BRANCH = config?.branch
 
-    def RUN_MODE = RunMode.fromString(config?.runMode)
+    RunMode RUN_MODE = RunMode.fromString(config?.runMode)
 
-    def MIN_LINT_SCORE = config?.minLintScore ?: 9.0
+    Double MIN_LINT_SCORE = config?.minLintScore ?: 9.0
 
-    def BUILD_TAG = UUID.randomUUID().toString()
+    String BUILD_TAG = UUID.randomUUID().toString()
 
     node {
         try {
