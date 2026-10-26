@@ -52,10 +52,12 @@ def call(Map config) {
                     new PoetryIntegrationStage(this).run()
                     break
                 default:
+                    currentBuild.result = 'NOT_BUILT'
                     throw new IllegalArgumentException("Invalid run mode: ${RUN_MODE}")
             }
         } catch (Exception e) {
             echo "Pipeline failed with error: ${e}"
+            currentBuild.result = 'FAILURE'
         } finally {
             new DockerCleanupStage(this).run(BUILD_TAG)
         }
