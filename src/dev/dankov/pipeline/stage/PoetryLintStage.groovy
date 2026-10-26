@@ -1,5 +1,7 @@
 package dev.dankov.pipeline.stage
 
+import dev.dankov.pipeline.utils.PoetryUtils
+
 class PoetryLintStage implements Serializable {
     def script = null
 
@@ -10,8 +12,8 @@ class PoetryLintStage implements Serializable {
     void run() {
         this.script.stage('Lint') {
             this.script.echo "Running Lint"
-            def stdOut = this.script.sh script: 'poetry run poe lint', returnStdout: true
-            this.script.echo stdOut
+            def poetryUtils = new PoetryUtils(this.script)
+            poetryUtils.runLint()
         }
     }
 }

@@ -1,5 +1,7 @@
 package dev.dankov.pipeline.stage
 
+import dev.dankov.pipeline.utils.PoetryUtils
+
 class PoetryUnitStage implements Serializable {
     def script = null
 
@@ -10,8 +12,8 @@ class PoetryUnitStage implements Serializable {
     void run() {
         this.script.stage('Unit Test') {
             this.script.echo "Running unit tests"
-            def stdOut = this.script.sh script: 'poetry run poe test-unit', returnStdout: true
-            this.script.echo stdOut
+            def poetryUtils = new PoetryUtils(this.script)
+            poetryUtils.runUnitTests()
         }
     }
 }
