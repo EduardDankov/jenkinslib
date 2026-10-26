@@ -12,8 +12,8 @@ class DockerCleanupStage implements Serializable {
     void run(String buildTag) {
         this.script.stage('Docker Cleanup') {
             this.script.echo "Running Docker cleanup"
-            def dockerUtil = new DockerUtil(this)
-            dockerUtil.stopAndDeleteContainerByLabel(buildTag)
+            def dockerUtils = new DockerUtils(this)
+            dockerUtils.stopAndDeleteContainerByLabel(buildTag)
         }
     }
 }
