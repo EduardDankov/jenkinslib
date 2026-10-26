@@ -12,6 +12,35 @@ class DockerUtils implements Serializable {
         this.script?.echo "buildImage finished: ${stdOut}"
     }
 
+    def runImage(String tag) {
+        def stdOut = this.script?.sh(
+            script: '''#!/bin/bash
+                FREE_PORT=""
+                for port in {8001..8100}; do
+                if ! ss -tuln | grep -q ":$port "; then
+                    FREE_PORT=$port
+                    break
+                fi
+                done
+
+                if [ -z "$FREE_PORT" ]; then
+                echo "Error: No available ports in range 8001-8100"
+                exit 1
+                fi
+
+                docker run -d \
+                --name "''' + tag + '''" \
+                --label "''' + tag + '''" \
+                -p ${FREE_PORT}:8320 \
+                ''' + tag + '''
+
+                echo $FREE_PORT > .container_port
+            ''',
+            returnStdout: true
+        )
+        this.script?.echo "runImage finished: ${stdOut}"
+    }
+
     def forcePruneStoppedContainers(Integer hoursUnused) {
         def stdOut = this.script?.sh script: "docker container prune --force --filter until=${hoursUnused}h", returnStdout: true
         this.script?.echo "forcePruneStoppedContainers finished: ${stdOut}"
