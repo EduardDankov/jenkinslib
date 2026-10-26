@@ -8,12 +8,12 @@ class DockerUtils implements Serializable {
     }
 
     def forcePruneStoppedContainers(Integer hoursUnused) {
-        def stdOut = this.script?.sh script: "docker container prune --force --filter \'until=${hoursUnused}h\'", returnStdout: true
+        def stdOut = this.script?.sh script: "docker container prune --force --filter \\'until=${hoursUnused}h\\'", returnStdout: true
         this.script?.echo "forcePruneStoppedContainers finished: ${stdOut}"
     }
 
     def forcePruneUnusedImages(Integer hoursUnused) {
-        def stdOut = this.script?.sh script: "docker image prune -a --force --filter \'until=${hoursUnused}h\'", returnStdout: true
+        def stdOut = this.script?.sh script: "docker image prune -a --force --filter \\'until=${hoursUnused}h\\'", returnStdout: true
         this.script?.echo "forcePruneUnusedImages finished: ${stdOut}"
     }
 
@@ -21,10 +21,10 @@ class DockerUtils implements Serializable {
         def stdOut = this.script?.sh script: """
             docker container ps -q | 
             xargs -r docker container inspect | 
-            jq -r \'limit(1000; .[] | 
+            jq -r \\'limit(1000; .[] | 
             select((.State.StartedAt | 
-            sub(\'\\\\.[0-9]+Z\$\'; \'Z\') | 
-            fromdateiso8601) < (now - 3600 * ${hoursUnused})) | .Id)\' | 
+            sub(\\'\\\\.[0-9]+Z\$\\'; \\'Z\\') | 
+            fromdateiso8601) < (now - 3600 * ${hoursUnused})) | .Id)\\' | 
             xargs -r docker container rm -f
         """, returnStdout: true
         this.script?.echo "forceRemoveLongRunningContainers finished: ${stdOut}"
@@ -36,7 +36,7 @@ class DockerUtils implements Serializable {
     }
 
     def forceRemoveUnusedNetworks(Integer hoursUnused) {
-        def stdOut = this.script?.sh script: "docker network prune --force --filter \'until=${hoursUnused}h\'", returnStdout: true
+        def stdOut = this.script?.sh script: "docker network prune --force --filter \\'until=${hoursUnused}h\\'", returnStdout: true
         this.script?.echo "forceRemoveUnusedNetworks finished: ${stdOut}"
     }
 }
