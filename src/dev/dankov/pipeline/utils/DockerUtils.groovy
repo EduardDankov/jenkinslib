@@ -25,7 +25,7 @@ class DockerUtils implements Serializable {
                 jq -r --argjson hours ''' + hoursUnused + ''' '
                     limit(1000; .[] |
                     select((.State.StartedAt |
-                    sub("\\.[0-9]+Z$"; "Z") |
+                    sub("[.][0-9]+Z$"; "Z") |
                     fromdateiso8601) < (now - 3600 * $hours)) | .Id)
                 ' |
                 xargs -r docker container rm -f
