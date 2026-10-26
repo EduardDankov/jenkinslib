@@ -1,9 +1,9 @@
 package dev.dankov.pipeline.stage
 
-class LintStage implements Serializable {
+class PoetryLintStage implements Serializable {
     def script = null
 
-    public LintStage(def script) {
+    public PoetryLintStage(def script) {
         this.script = script
     }
 

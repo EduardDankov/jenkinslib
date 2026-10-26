@@ -3,7 +3,6 @@ package dev.dankov.pipeline.pipe
 enum RunMode {
     FULL('full'),
     LINT('lint'),
-    BUILD('build'),
     HEALTH('health'),
     UNIT('unit'),
     INTEGRATION('integration'),
