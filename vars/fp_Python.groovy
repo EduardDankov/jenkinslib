@@ -4,7 +4,7 @@ import dev.dankov.pipeline.stage.*
 def call(Map config) {
     def OWNER = config?.owner
     def REPOSITORY = config?.repository
-    def RUN_MODE = RunMode.valueOf(config?.runMode)
+    def RUN_MODE = RunMode.fromString(config?.runMode)
 
     switch (RUN_MODE) {
         case RunMode.MODE_1:

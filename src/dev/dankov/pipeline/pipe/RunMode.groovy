@@ -12,7 +12,7 @@ enum RunMode {
         this.mode = mode
     }
 
-    public static RunMode valueOf(String mode) {
+    public static RunMode fromString(String mode) {
         for (RunMode runMode : VALUES) {
             if (runMode.mode == mode) {
                 return runMode
