@@ -24,10 +24,12 @@ def call(Map config) {
             switch (RUN_MODE) {
                 case RunMode.FULL:
                     echo "Running full scenario"
+                    new PoetrySetupStage(this).run()
                     new LintStage(this).run(MIN_LINT_SCORE)
                     break
                 case RunMode.LINT:
                     echo "Running lint scenario"
+                    new PoetrySetupStage(this).run()
                     new LintStage(this).run(MIN_LINT_SCORE)
                     break
                 case RunMode.BUILD:
@@ -38,9 +40,11 @@ def call(Map config) {
                     break
                 case RunMode.UNIT:
                     echo "Running unit scenario"
+                    new PoetrySetupStage(this).run()
                     break
                 case RunMode.INTEGRATION:
                     echo "Running integration scenario"
+                    new PoetrySetupStage(this).run()
                     break
                 default:
                     throw new IllegalArgumentException("Invalid run mode: ${RUN_MODE}")

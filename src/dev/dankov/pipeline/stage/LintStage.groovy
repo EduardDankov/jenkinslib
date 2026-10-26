@@ -1,7 +1,5 @@
 package dev.dankov.pipeline.stage
 
-import dev.dankov.pipeline.utils.DockerUtils
-
 class LintStage implements Serializable {
     def script = null
 
