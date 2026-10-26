@@ -6,6 +6,7 @@ enum RunMode {
     HEALTH('health'),
     UNIT('unit'),
     INTEGRATION('integration'),
+    UNKNOWN('unknown')
 
     private final String mode
     private static final RunMode[] VALUES = values()
@@ -20,5 +21,6 @@ enum RunMode {
                 return runMode
             }
         }
+        return RunMode.UNKNOWN
     }
 }

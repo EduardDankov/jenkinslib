@@ -1,23 +1,28 @@
 import dev.dankov.pipeline.pipe.RunMode
 import dev.dankov.pipeline.stage.*
 
-def call(Map config) {
-    String OWNER = config?.owner
-    String REPOSITORY = config?.repository
-    String BRANCH = config?.branch
+def call() {
+    properties([
+        parameters([
+            string(name: 'OWNER', defaultValue: 'EduardDankov', description: 'Repository owner'),
+            string(name: 'REPOSITORY', defaultValue: 'sample-poetry', description: 'Repository name'),
+            string(name: 'BRANCH', defaultValue: 'develop', description: 'Branch name'),
 
-    RunMode RUN_MODE = RunMode.fromString(config?.runMode)
+            choice(name: 'PIPELINE_RUN_MODE', choices: RunMode.values() as List, description: 'Pipeline run mode')
+        ])
+    ])
 
+    RunMode RUN_MODE = RunMode.fromString(params.PIPELINE_RUN_MODE)
     String BUILD_TAG = UUID.randomUUID().toString()
 
     node {
         try {
-            if (!OWNER || !REPOSITORY || !BRANCH) {
+            if (!params.OWNER || !params.REPOSITORY || !params.BRANCH) {
                 throw new IllegalArgumentException("Checkout configuration incomplete.")
             }
 
-            echo "Running checkout for ${OWNER}/${REPOSITORY}:${BRANCH}"
-            new BranchCheckoutStage(this).run(OWNER, REPOSITORY, BRANCH)
+            echo "Running checkout for ${params.OWNER}/${params.REPOSITORY}:${params.BRANCH}"
+            new BranchCheckoutStage(this).run(params.OWNER, params.REPOSITORY, params.BRANCH)
 
             switch (RUN_MODE) {
                 case RunMode.FULL:
