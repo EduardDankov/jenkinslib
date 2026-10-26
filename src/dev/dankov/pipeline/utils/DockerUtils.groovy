@@ -41,6 +41,25 @@ class DockerUtils implements Serializable {
         this.script?.echo "runImage finished: ${stdOut}"
     }
 
+    def healthCheck() {
+        def stdOut = this.script?.sh(
+            script: '''#!/bin/bash
+                cat .container_port > $APP_PORT
+                curl http://127.0.0.1:$APP_PORT/health > $HEALTH_RESPONSE
+                if [ $HEALTH_RESPONSE -eq "{\"status\":\"ok\"} ]; then
+                    echo "Status OK"
+                    echo $HEALTH_RESPONSE
+                    exit 0
+                else
+                    echo "Not OK"
+                    echo $HEALTH_RESPONSE
+                    exit 1
+                fi
+            '''
+            this.script?.echo "healthCheck finished: ${stdOut}"
+        )
+    }
+
     def forcePruneStoppedContainers(Integer hoursUnused) {
         def stdOut = this.script?.sh script: "docker container prune --force --filter until=${hoursUnused}h", returnStdout: true
         this.script?.echo "forcePruneStoppedContainers finished: ${stdOut}"

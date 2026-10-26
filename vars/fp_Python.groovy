@@ -28,6 +28,7 @@ def call(Map config) {
                     new PoetryIntegrationStage(this).run()
                     new DockerBuildStage(this).run(BUILD_TAG)
                     new DockerRunStage(this).run(BUILD_TAG)
+                    new DockerHealthCheckStage(this).run()
                     break
                 case RunMode.LINT:
                     echo "Running lint scenario"
@@ -38,6 +39,7 @@ def call(Map config) {
                     echo "Running health scenario"
                     new DockerBuildStage(this).run(BUILD_TAG)
                     new DockerRunStage(this).run(BUILD_TAG)
+                    new DockerHealthCheckStage(this).run()
                     break
                 case RunMode.UNIT:
                     echo "Running unit scenario"
