@@ -26,6 +26,7 @@ def call(Map config) {
                     new PoetryLintStage(this).run()
                     new PoetryUnitStage(this).run()
                     new PoetryIntegrationStage(this).run()
+                    new DockerBuildStage(this).run(BUILD_TAG)
                     break
                 case RunMode.LINT:
                     echo "Running lint scenario"
@@ -34,6 +35,7 @@ def call(Map config) {
                     break
                 case RunMode.HEALTH:
                     echo "Running health scenario"
+                    new DockerBuildStage(this).run(BUILD_TAG)
                     break
                 case RunMode.UNIT:
                     echo "Running unit scenario"

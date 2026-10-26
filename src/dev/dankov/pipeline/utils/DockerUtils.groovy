@@ -7,6 +7,11 @@ class DockerUtils implements Serializable {
         this.script = script
     }
 
+    def buildImage(String tag) {
+        def stdOut = this.script?.sh script: "docker build -t ${tag} .", returnStdout: true
+        this.script?.echo "buildImage finished: ${stdOut}"
+    }
+
     def forcePruneStoppedContainers(Integer hoursUnused) {
         def stdOut = this.script?.sh script: "docker container prune --force --filter until=${hoursUnused}h", returnStdout: true
         this.script?.echo "forcePruneStoppedContainers finished: ${stdOut}"
