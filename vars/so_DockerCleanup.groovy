@@ -1,5 +1,4 @@
 import dev.dankov.pipeline.utils.DockerUtils
-import dev.dankov.pipeline.dto.DockerCleanupConfig
 
 def call(Map config) {
     if (!config) {
