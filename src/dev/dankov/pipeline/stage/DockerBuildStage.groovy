@@ -2,11 +2,9 @@ package dev.dankov.pipeline.stage
 
 import dev.dankov.pipeline.utils.DockerUtils
 
-class DockerBuildStage implements Serializable {
-    def script = null
-
+class DockerBuildStage extends AbstractStage implements Serializable {
     public DockerBuildStage(def script) {
-        this.script = script
+        super(script)
     }
 
     void run(String buildTag) {

@@ -1,19 +1,17 @@
 package dev.dankov.pipeline.utils
 
-class DockerUtils implements Serializable {
-    def script
-
+class DockerUtils extends AbstractUtils implements Serializable {
     public DockerUtils(def script) {
-        this.script = script
+        super(script)
     }
 
     def buildImage(String tag) {
-        def stdOut = this.script?.sh script: "docker build -t ${tag} .", returnStdout: true
-        this.script?.echo "buildImage finished: ${stdOut}"
+        def stdOut = this.script.sh script: "docker build -t ${tag} .", returnStdout: true
+        this.script.echo "buildImage finished: ${stdOut}"
     }
 
     def runImage(String tag) {
-        def stdOut = this.script?.sh(
+        def stdOut = this.script.sh(
             script: '''#!/bin/bash
                 FREE_PORT=""
                 for port in {8001..8100}; do
@@ -38,11 +36,11 @@ class DockerUtils implements Serializable {
             ''',
             returnStdout: true
         )
-        this.script?.echo "runImage finished: ${stdOut}"
+        this.script.echo "runImage finished: ${stdOut}"
     }
 
     def healthCheck() {
-        def stdOut = this.script?.sh(
+        def stdOut = this.script.sh(
             script: '''#!/bin/bash
                 APP_PORT=$(cat .container_port)
                 
@@ -67,21 +65,21 @@ class DockerUtils implements Serializable {
             ''',
             returnStdout: true
         )
-        this.script?.echo "healthCheck finished: ${stdOut}"
+        this.script.echo "healthCheck finished: ${stdOut}"
     }
 
     def forcePruneStoppedContainers(Integer hoursUnused) {
-        def stdOut = this.script?.sh script: "docker container prune --force --filter until=${hoursUnused}h", returnStdout: true
-        this.script?.echo "forcePruneStoppedContainers finished: ${stdOut}"
+        def stdOut = this.script.sh script: "docker container prune --force --filter until=${hoursUnused}h", returnStdout: true
+        this.script.echo "forcePruneStoppedContainers finished: ${stdOut}"
     }
 
     def forcePruneUnusedImages(Integer hoursUnused) {
-        def stdOut = this.script?.sh script: "docker image prune -a --force --filter until=${hoursUnused}h", returnStdout: true
-        this.script?.echo "forcePruneUnusedImages finished: ${stdOut}"
+        def stdOut = this.script.sh script: "docker image prune -a --force --filter until=${hoursUnused}h", returnStdout: true
+        this.script.echo "forcePruneUnusedImages finished: ${stdOut}"
     }
 
     def forceRemoveLongRunningContainers(Integer hoursUnused) {
-        def stdOut = this.script?.sh(
+        def stdOut = this.script.sh(
             script: '''
                 docker container ps -q |
                 xargs -r docker container inspect |
@@ -95,24 +93,26 @@ class DockerUtils implements Serializable {
             ''',
             returnStdout: true
         )
-        this.script?.echo "forceRemoveLongRunningContainers finished: ${stdOut}"
+        this.script.echo "forceRemoveLongRunningContainers finished: ${stdOut}"
     }
 
     def forcePruneAnonymousVolumes() {
-        def stdOut = this.script?.sh script: "docker volume prune --force", returnStdout: true
-        this.script?.echo "forcePruneAnonymousVolumes finished: ${stdOut}"
+        def stdOut = this.script.sh script: "docker volume prune --force", returnStdout: true
+        this.script.echo "forcePruneAnonymousVolumes finished: ${stdOut}"
     }
 
     def forceRemoveUnusedNetworks(Integer hoursUnused) {
-        def stdOut = this.script?.sh script: "docker network prune --force --filter until=${hoursUnused}h", returnStdout: true
-        this.script?.echo "forceRemoveUnusedNetworks finished: ${stdOut}"
+        def stdOut = this.script.sh script: "docker network prune --force --filter until=${hoursUnused}h", returnStdout: true
+        this.script.echo "forceRemoveUnusedNetworks finished: ${stdOut}"
     }
 
     def stopAndDeleteContainerByLabel(String label) {
-        this.script?.withEnv(["TARGET_LABEL=${label}"]) {
+        this.script.withEnv(["TARGET_LABEL=${label}"]) {
             def stdOut = this.script.sh(
                 script: '''#!/bin/sh
                     set +x
+
+                    rm .container_port
 
                     CONTAINER_IDS=$(docker ps -aq --filter "label=${TARGET_LABEL}" 2>/dev/null)
                     if [ $? -ne 0 ]; then

@@ -14,6 +14,7 @@ def call() {
 
     RunMode RUN_MODE = RunMode.fromString(params.PIPELINE_RUN_MODE)
     String BUILD_TAG = UUID.randomUUID().toString()
+    Boolean REQUIRES_DOCKER_CLEANUP = true
 
     node {
         try {
@@ -22,6 +23,7 @@ def call() {
             }
 
             echo "Running checkout for ${params.OWNER}/${params.REPOSITORY}:${params.BRANCH}"
+            new WorkspaceInitializationStage(this).run()
             new BranchCheckoutStage(this).run(params.OWNER, params.REPOSITORY, params.BRANCH)
 
             switch (RUN_MODE) {
@@ -36,6 +38,7 @@ def call() {
                     new DockerHealthCheckStage(this).run()
                     break
                 case RunMode.LINT:
+                    REQUIRES_DOCKER_CLEANUP = false
                     echo "Running lint scenario"
                     new PoetrySetupStage(this).run()
                     new PoetryLintStage(this).run()
@@ -47,11 +50,13 @@ def call() {
                     new DockerHealthCheckStage(this).run()
                     break
                 case RunMode.UNIT:
+                    REQUIRES_DOCKER_CLEANUP = false
                     echo "Running unit scenario"
                     new PoetrySetupStage(this).run()
                     new PoetryUnitStage(this).run()
                     break
                 case RunMode.INTEGRATION:
+                    REQUIRES_DOCKER_CLEANUP = false
                     echo "Running integration scenario"
                     new PoetrySetupStage(this).run()
                     new PoetryIntegrationStage(this).run()
@@ -63,8 +68,11 @@ def call() {
         } catch (Exception e) {
             echo "Pipeline failed with error: ${e}"
             currentBuild.result = 'FAILURE'
+            throw e
         } finally {
-            new DockerCleanupStage(this).run(BUILD_TAG)
+            if (REQUIRES_DOCKER_CLEANUP) {
+                new DockerCleanupStage(this).run(BUILD_TAG)
+            }
         }
     }
 }

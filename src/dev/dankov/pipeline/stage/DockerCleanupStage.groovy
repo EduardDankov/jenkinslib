@@ -2,11 +2,9 @@ package dev.dankov.pipeline.stage
 
 import dev.dankov.pipeline.utils.DockerUtils
 
-class DockerCleanupStage implements Serializable {
-    def script = null
-
+class DockerCleanupStage extends AbstractStage implements Serializable {
     public DockerCleanupStage(def script) {
-        this.script = script
+        super(script)
     }
 
     void run(String buildTag) {

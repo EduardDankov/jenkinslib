@@ -21,7 +21,7 @@ def call(Map config) {
                             throw new IllegalArgumentException('Pipeline config is empty.')
                         }
 
-                        if (!config.limitHours || config.limitHours < 0) {
+                        if (config.limitHours == null || config.limitHours < 0) {
                             throw new IllegalArgumentException('Pipeline hour limit is invalid (req: >=0).')
                         }
 

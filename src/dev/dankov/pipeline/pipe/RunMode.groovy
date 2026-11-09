@@ -1,5 +1,7 @@
 package dev.dankov.pipeline.pipe
 
+import com.cloudbees.groovy.cps.NonCPS
+
 enum RunMode {
     FULL('FULL'),
     LINT('LINT'),
@@ -14,11 +16,13 @@ enum RunMode {
         this.mode = mode
     }
 
+    @NonCPS
     public static RunMode fromString(String mode) {
         for (RunMode runMode : VALUES) {
             if (runMode.mode == mode) {
                 return runMode
             }
         }
+        return null
     }
 }

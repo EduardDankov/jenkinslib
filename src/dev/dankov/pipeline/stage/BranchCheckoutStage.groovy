@@ -1,10 +1,8 @@
 package dev.dankov.pipeline.stage
 
-class BranchCheckoutStage implements Serializable {
-    def script = null
-
+class BranchCheckoutStage extends AbstractStage implements Serializable {
     public BranchCheckoutStage(def script) {
-        this.script = script
+        super(script)
     }
 
     void run(String owner, String repo, String branch) {

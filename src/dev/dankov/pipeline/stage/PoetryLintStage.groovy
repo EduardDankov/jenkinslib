@@ -2,11 +2,9 @@ package dev.dankov.pipeline.stage
 
 import dev.dankov.pipeline.utils.PoetryUtils
 
-class PoetryLintStage implements Serializable {
-    def script = null
-
+class PoetryLintStage extends AbstractStage implements Serializable {
     public PoetryLintStage(def script) {
-        this.script = script
+        super(script)
     }
 
     void run() {

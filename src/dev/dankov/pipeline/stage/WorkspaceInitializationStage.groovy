@@ -1,0 +1,14 @@
+package dev.dankov.pipeline.stage
+
+class WorkspaceInitializationStage extends AbstractStage implements Serializable {
+    public WorkspaceInitializationStage(def script) {
+        super(script)
+    }
+
+    void run() {
+        this.script.stage('Initialization') {
+            this.script.echo "Running Initialization stage"
+            this.script.cleanWs()
+        }
+    }
+}
