@@ -39,19 +39,17 @@ def call(Map config) {
             stage ('Build') {
                 steps {
                     script {
-                        dir('trigger-plugin') {
-                            def stdOut = sh(
-                                script: 'mvn clean package -DskipTests',
-                                returnStdout: true
-                            )
-                            echo stdOut
-                            archiveArtifacts(
-                                artifacts: 'target/trigger.hpi',
-                                allowEmptyArchive: true,
-                                fingerprint: true,
-                                onlyIfSuccessful: true
-                            )
-                        }
+                        def stdOut = sh(
+                            script: 'mvn clean compile package -DskipTests',
+                            returnStdout: true
+                        )
+                        echo stdOut
+                        archiveArtifacts(
+                            artifacts: 'target/trigger.hpi',
+                            allowEmptyArchive: true,
+                            fingerprint: true,
+                            onlyIfSuccessful: true
+                        )
                     }
                 }
             }
