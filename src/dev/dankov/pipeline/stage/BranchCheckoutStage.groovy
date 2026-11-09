@@ -1,5 +1,7 @@
 package dev.dankov.pipeline.stage
 
+import dev.dankov.pipeline.utils.GitUtils
+
 class BranchCheckoutStage extends AbstractStage implements Serializable {
     public BranchCheckoutStage(def script) {
         super(script)
@@ -8,14 +10,8 @@ class BranchCheckoutStage extends AbstractStage implements Serializable {
     void run(String owner, String repo, String branch) {
         this.script.stage('Checkout') {
             this.script.echo "Running Checkout stage"
-            this.script.checkout([
-                $class: 'GitSCM',
-                branches: [[name: "*/${branch}"]],
-                userRemoteConfigs: [[
-                    url: "https://github.com/${owner}/${repo}.git",
-                    credentialsId: 'GH_APP'
-                ]]
-            ])
+            def gitUtils = new GitUtils(this.script)
+            gitUtils.runCheckout(owner, repo, branch)
         }
     }
 }
