@@ -40,7 +40,7 @@ def call(Map config) {
                 steps {
                     script {
                         def stdOut = sh(
-                            script: 'mvn clean compile package -DskipTests',
+                            script: 'mvn clean package -DskipTests',
                             returnStdout: true
                         )
                         echo stdOut
