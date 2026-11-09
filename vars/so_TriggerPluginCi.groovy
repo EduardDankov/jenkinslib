@@ -37,23 +37,31 @@ def call(Map config) {
                 }
             }
             stage ('Build') {
-                dir('trigger-plugin') {
-                    def stdOut = sh(
-                        script: 'mvn clean package -DskipTests',
-                        returnStdout: true
-                    )
-                    echo stdOut
-                    archiveArtifacts(
-                        artifacts: 'target/trigger.hpi',
-                        allowEmptyArchive: true,
-                        fingerprint: true,
-                        onlyIfSuccessful: true
-                    )
+                steps {
+                    script {
+                        dir('trigger-plugin') {
+                            def stdOut = sh(
+                                script: 'mvn clean package -DskipTests',
+                                returnStdout: true
+                            )
+                            echo stdOut
+                            archiveArtifacts(
+                                artifacts: 'target/trigger.hpi',
+                                allowEmptyArchive: true,
+                                fingerprint: true,
+                                onlyIfSuccessful: true
+                            )
+                        }
+                    }
                 }
             }
             stage ('Deploy') {
-                sh "cp ./trigger-plugin/target/trigger.hpi ${JENKINS_HOME}/plugins"
-                echo "Plugin successfully deployed, restart Jenkins to apply."
+                steps {
+                    script {
+                        sh "cp ./trigger-plugin/target/trigger.hpi ${JENKINS_HOME}/plugins"
+                        echo "Plugin successfully deployed, restart Jenkins to apply."
+                    }
+                }
             }
         }
     }
