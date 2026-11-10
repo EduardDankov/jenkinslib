@@ -40,7 +40,13 @@ def call(Map config) {
                 steps {
                     script {
                         def stdOut = sh(
-                            script: 'mvn clean package -DskipTests',
+                            script: '''
+                                TRIGGER_VERSION=$(date +"%Y%m%d-%H%M%S")
+
+                                mvn clean
+                                mvn versions:set -DnewVersion=$TRIGGER_VERSION
+                                mvn package -DskipTests
+                            ''',
                             returnStdout: true
                         )
                         echo stdOut
