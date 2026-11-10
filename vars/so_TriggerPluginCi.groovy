@@ -56,7 +56,7 @@ def call(Map config) {
             stage ('Deploy') {
                 steps {
                     script {
-                        sh "cp ./trigger-plugin/target/trigger.hpi ${JENKINS_HOME}/plugins"
+                        sh "cp ./target/trigger.hpi ${JENKINS_HOME}/plugins"
                         echo "Plugin successfully deployed, restart Jenkins to apply."
                     }
                 }
