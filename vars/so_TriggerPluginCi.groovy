@@ -63,7 +63,7 @@ def call(Map config) {
                 steps {
                     script {
                         sh "cp ./target/trigger.hpi ${JENKINS_HOME}/plugins"
-                        echo "Plugin successfully deployed, restart Jenkins to apply."
+                        echo "Plugin successfully deployed, restart Jenkins to apply. ${JENKINS_URL}/safeRestart"
                     }
                 }
             }
