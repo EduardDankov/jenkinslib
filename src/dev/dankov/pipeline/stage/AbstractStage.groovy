@@ -1,5 +1,6 @@
 package dev.dankov.pipeline.stage
 
+import dev.dankov.pipeline.utils.GitUtils
 import java.util.Objects
 
 abstract class AbstractStage implements Serializable {
@@ -22,11 +23,14 @@ abstract class AbstractStage implements Serializable {
     void pass() {
         if (this.CHECK_NAME != null) {
             this.script.echo "Updating status check '${this.CHECK_NAME}' as passed."
-            this.script.publishChecks(
-                name: "${this.CHECK_NAME}", 
-                status: 'COMPLETED',
-                conclusion: 'SUCCESS',
-                title: 'Validation passed'
+            def gitUtils = new GitUtils(this.script)
+            gitUtils.publishGitHubCheck(
+                this.script.params.OWNER,
+                this.script.params.REPOSITORY,
+                this.script.COMMIT_SHA,
+                this.CHECK_NAME,
+                'SUCCESS',
+                'Validation passed'
             )
         }
     }
@@ -34,11 +38,14 @@ abstract class AbstractStage implements Serializable {
     void fail(String reason) {
         if (this.CHECK_NAME != null) {
             this.script.echo "Updating status check '${this.CHECK_NAME}' as failed (${reason})."
-            this.script.publishChecks(
-                name: "${this.CHECK_NAME}", 
-                status: 'COMPLETED', 
-                conclusion: 'FAILURE',
-                title: "Validation failed: ${reason}"
+            def gitUtils = new GitUtils(this.script)
+            gitUtils.publishGitHubCheck(
+                this.script.params.OWNER,
+                this.script.params.REPOSITORY,
+                this.script.COMMIT_SHA,
+                this.CHECK_NAME,
+                'FAILURE',
+                "Validation failed: ${reason}"
             )
         }
     }

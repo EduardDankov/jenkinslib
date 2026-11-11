@@ -4,6 +4,7 @@ import dev.dankov.pipeline.stage.*
 def call() {
     STACK = 'Python'
     ACTIVE_STAGE = null
+    COMMIT_SHA = null
 
     properties([
         parameters([
@@ -27,7 +28,7 @@ def call() {
 
             echo "Running checkout for ${params.OWNER}/${params.REPOSITORY}:${params.BRANCH}"
             new WorkspaceInitializationStage(this).run().pass()
-            new BranchCheckoutStage(this).run(params.OWNER, params.REPOSITORY, params.BRANCH, true).pass()
+            new BranchCheckoutStage(this).run(params.OWNER, params.REPOSITORY, params.BRANCH, true, true).pass()
 
             switch (RUN_MODE) {
                 case RunMode.FULL:
