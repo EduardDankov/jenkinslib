@@ -1,11 +1,13 @@
 package dev.dankov.pipeline.utils
 
+import com.cloudbees.groovy.cps.NonCPS
+
 class GitUtils extends AbstractUtils implements Serializable {
     public GitUtils(def script) {
         super(script)
     }
 
-    def runCheckout(String owner, String repo, String branch) {
+    def runCheckout(String owner, String repo, String branch, Boolean updateGitScm = false) {
         this.script.echo "Running checkout for ${owner}/${repo}:${branch}"
         this.script.checkout([
             $class: 'GitSCM',
@@ -15,5 +17,20 @@ class GitUtils extends AbstractUtils implements Serializable {
                 credentialsId: 'GH_APP'
             ]]
         ])
+
+        if (updateGitScm) {
+            def targetUrl = "https://github.com/${owner}/${repo}.git"
+            this.prioritizeTargetBuildData(targetUrl)
+        }
+    }
+
+    @NonCPS
+    def prioritizeTargetBuildData(String url) {
+        def build = this.script.currentBuild.rawBuild
+        def actions = build.getActions()
+
+        actions.removeIf { action ->
+            action instanceof BuildData && !action.remoteUrls.contains(targetUrl)
+        }
     }
 }
