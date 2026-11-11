@@ -3,15 +3,17 @@ package dev.dankov.pipeline.stage
 import dev.dankov.pipeline.utils.PoetryUtils
 
 class PoetryIntegrationStage extends AbstractStage implements Serializable {
-    public PoetryIntegrationStage(def script) {
-        super(script)
+    public PoetryIntegrationStage(def script, String check = null) {
+        super(script, check)
     }
 
-    void run() {
+    PoetryIntegrationStage run() {
+        super.run()
         this.script.stage('Integration Test') {
             this.script.echo "Running integration tests"
             def poetryUtils = new PoetryUtils(this.script)
             poetryUtils.runIntegrationTests()
         }
+        return this
     }
 }
