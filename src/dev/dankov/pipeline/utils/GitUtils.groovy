@@ -40,7 +40,7 @@ class GitUtils extends AbstractUtils implements Serializable {
                 .createCheckRun("${checkName}", commitSha)
                 .withStatus(Status.COMPLETED)
                 .withConclusion(Conclusion.valueOf(conclusion))
-                .withDetailsUrl(this.script.env.BUILD_URL)
+                .withDetailsURL(this.script.env.BUILD_URL)
                 .add(new Output(summary, summary))
                 .create()
         } finally {
