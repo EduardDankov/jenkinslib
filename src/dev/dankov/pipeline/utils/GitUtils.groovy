@@ -24,7 +24,6 @@ class GitUtils extends AbstractUtils implements Serializable {
                 credentialsId: 'GH_APP'
             ]]
         ])
-        this.script.echo result
         if (publishCommitSha) {
             this.script.COMMIT_SHA = result['GIT_COMMIT']
         }
