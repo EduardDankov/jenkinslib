@@ -1,6 +1,7 @@
 package dev.dankov.pipeline.utils
 
 import com.cloudbees.groovy.cps.NonCPS
+import hudson.plugins.git.util.BuildData
 
 class GitUtils extends AbstractUtils implements Serializable {
     public GitUtils(def script) {
