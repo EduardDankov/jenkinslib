@@ -14,7 +14,7 @@ class GitUtils extends AbstractUtils implements Serializable {
         super(script)
     }
 
-    def runCheckout(String owner, String repo, String branch, Boolean updateGitScm = false, Boolean publishCommitSha = false) {
+    def runCheckout(String owner, String repo, String branch, Boolean publishCommitSha = false) {
         this.script.echo "Running checkout for ${owner}/${repo}:${branch}"
         def result = this.script.checkout([
             $class: 'GitSCM',
@@ -26,11 +26,6 @@ class GitUtils extends AbstractUtils implements Serializable {
         ])
         if (publishCommitSha) {
             this.script.COMMIT_SHA = result['GIT_COMMIT']
-        }
-
-        if (updateGitScm) {
-            def targetUrl = "https://github.com/${owner}/${repo}.git"
-            this.prioritizeTargetBuildData(targetUrl)
         }
     }
 

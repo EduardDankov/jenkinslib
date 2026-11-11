@@ -28,7 +28,7 @@ def call() {
 
             echo "Running checkout for ${params.OWNER}/${params.REPOSITORY}:${params.BRANCH}"
             new WorkspaceInitializationStage(this).run().pass()
-            new BranchCheckoutStage(this).run(params.OWNER, params.REPOSITORY, params.BRANCH, true, true).pass()
+            new BranchCheckoutStage(this).run(params.OWNER, params.REPOSITORY, params.BRANCH, true).pass()
 
             switch (RUN_MODE) {
                 case RunMode.FULL:

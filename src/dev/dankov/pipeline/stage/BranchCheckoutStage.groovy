@@ -7,12 +7,12 @@ class BranchCheckoutStage extends AbstractStage implements Serializable {
         super(script, check)
     }
 
-    BranchCheckoutStage run(String owner, String repo, String branch, Boolean updateGitScm = false, Boolean publishCommitSha = false) {
+    BranchCheckoutStage run(String owner, String repo, String branch, Boolean publishCommitSha = false) {
         super.run()
         this.script.stage('Checkout') {
             this.script.echo "Running Checkout stage"
             def gitUtils = new GitUtils(this.script)
-            gitUtils.runCheckout(owner, repo, branch, updateGitScm, publishCommitSha)
+            gitUtils.runCheckout(owner, repo, branch, publishCommitSha)
         }
         return this
     }
