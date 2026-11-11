@@ -26,7 +26,7 @@ class GitUtils extends AbstractUtils implements Serializable {
     }
 
     @NonCPS
-    def prioritizeTargetBuildData(String url) {
+    def prioritizeTargetBuildData(String targetUrl) {
         def build = this.script.currentBuild.rawBuild
         def actions = build.getActions()
 
