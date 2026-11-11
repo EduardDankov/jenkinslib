@@ -1,4 +1,5 @@
 import dev.dankov.pipeline.pipe.RunMode
+import dev.dankov.pipeline.pipe.PythonCheck
 import dev.dankov.pipeline.stage.*
 
 def call() {
@@ -34,36 +35,36 @@ def call() {
                 case RunMode.FULL:
                     echo "Running full scenario"
                     new PoetrySetupStage(this).run().pass()
-                    new PoetryLintStage(this, 'Lint').run().pass()
-                    new PoetryUnitStage(this, 'Unit Tests').run().pass()
-                    new PoetryIntegrationStage(this, 'Integration Tests').run().pass()
-                    new DockerBuildStage(this, 'Build').run(BUILD_TAG).pass()
-                    new DockerRunStage(this, 'Health').run(BUILD_TAG).pass()
-                    new DockerHealthCheckStage(this, 'Health').run().pass()
+                    new PoetryLintStage(this, PythonCheck.LINT).run().pass()
+                    new PoetryUnitStage(this, PythonCheck.UNIT).run().pass()
+                    new PoetryIntegrationStage(this, PythonCheck.INTEGRATION).run().pass()
+                    new DockerBuildStage(this, PythonCheck.BUILD).run(BUILD_TAG).pass()
+                    new DockerRunStage(this, PythonCheck.HEALTH).run(BUILD_TAG).pass()
+                    new DockerHealthCheckStage(this, PythonCheck.HEALTH).run().pass()
                     break
                 case RunMode.LINT:
                     REQUIRES_DOCKER_CLEANUP = false
                     echo "Running lint scenario"
                     new PoetrySetupStage(this).run().pass()
-                    new PoetryLintStage(this, 'Lint').run().pass()
+                    new PoetryLintStage(this, PythonCheck.LINT).run().pass()
                     break
                 case RunMode.HEALTH:
                     echo "Running health scenario"
-                    new DockerBuildStage(this, 'Build').run(BUILD_TAG).pass()
-                    new DockerRunStage(this, 'Health').run(BUILD_TAG).pass()
-                    new DockerHealthCheckStage(this, 'Health').run().pass()
+                    new DockerBuildStage(this, PythonCheck.BUILD).run(BUILD_TAG).pass()
+                    new DockerRunStage(this, PythonCheck.HEALTH).run(BUILD_TAG).pass()
+                    new DockerHealthCheckStage(this, PythonCheck.HEALTH).run().pass()
                     break
                 case RunMode.UNIT:
                     REQUIRES_DOCKER_CLEANUP = false
                     echo "Running unit scenario"
                     new PoetrySetupStage(this).run().pass()
-                    new PoetryUnitStage(this, 'Unit Tests').run().pass()
+                    new PoetryUnitStage(this, PythonCheck.UNIT).run().pass()
                     break
                 case RunMode.INTEGRATION:
                     REQUIRES_DOCKER_CLEANUP = false
                     echo "Running integration scenario"
                     new PoetrySetupStage(this).run().pass()
-                    new PoetryIntegrationStage(this, 'Integration Tests').run().pass()
+                    new PoetryIntegrationStage(this, PythonCheck.INTEGRATION).run().pass()
                     break
                 default:
                     currentBuild.result = 'NOT_BUILT'
