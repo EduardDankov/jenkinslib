@@ -21,6 +21,7 @@ abstract class AbstractStage implements Serializable {
 
     void pass() {
         if (this.CHECK_NAME != null) {
+            this.script.echo "Updating status check '${this.CHECK_NAME}' as passed."
             this.script.publishChecks(
                 name: "${this.CHECK_NAME}", 
                 status: 'COMPLETED',
@@ -32,6 +33,7 @@ abstract class AbstractStage implements Serializable {
 
     void fail(String reason) {
         if (this.CHECK_NAME != null) {
+            this.script.echo "Updating status check '${this.CHECK_NAME}' as failed (${reason})."
             this.script.publishChecks(
                 name: "${this.CHECK_NAME}", 
                 status: 'COMPLETED', 
