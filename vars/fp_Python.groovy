@@ -1,10 +1,10 @@
 import dev.dankov.pipeline.pipe.RunMode
 import dev.dankov.pipeline.stage.*
 
-STACK = 'Python'
-ACTIVE_STAGE = null
-
 def call() {
+    STACK = 'Python'
+    ACTIVE_STAGE = null
+
     properties([
         parameters([
             string(name: 'OWNER', defaultValue: 'EduardDankov', description: 'Repository owner'),
