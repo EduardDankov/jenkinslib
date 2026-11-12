@@ -15,7 +15,7 @@ abstract class AbstractStage implements Serializable {
         this.script = script
 
         if (check != null) {
-            this.CHECK_NAME = "${this.script.STACK}: ${check}"
+            this.CHECK_NAME = "${this.script.STACK}: ${check.getValue()}"
         }
     }
 
