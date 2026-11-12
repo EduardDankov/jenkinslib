@@ -15,8 +15,10 @@ enum PythonCheck implements PullRequestStatusCheck {
     PythonCheck(String checkName) {
         this.checkName = checkName
     }
-
-    public String getValue() {
+    
+    @NonCPS
+    @Override
+    String toString() {
         return this.checkName
     }
 
