@@ -9,6 +9,7 @@ enum PythonCheck implements PullRequestStatusCheck {
     BUILD('Build'),
     HEALTH('Health')
 
+    private final String checkName;
     private static final PythonCheck[] VALUES = values()
 
     PythonCheck(String checkName) {
