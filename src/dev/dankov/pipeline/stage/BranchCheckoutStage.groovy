@@ -1,9 +1,10 @@
 package dev.dankov.pipeline.stage
 
+import dev.dankov.pipeline.pipe.AbstractCheck
 import dev.dankov.pipeline.utils.GitUtils
 
 class BranchCheckoutStage extends AbstractStage implements Serializable {
-    public BranchCheckoutStage(def script, String check = null) {
+    public BranchCheckoutStage(def script, AbstractCheck check = null) {
         super(script, check)
     }
 

@@ -1,9 +1,10 @@
 package dev.dankov.pipeline.stage
 
+import dev.dankov.pipeline.pipe.AbstractCheck
 import dev.dankov.pipeline.utils.DockerUtils
 
 class DockerHealthCheckStage extends AbstractStage implements Serializable {
-    public DockerHealthCheckStage(def script, String check = null) {
+    public DockerHealthCheckStage(def script, AbstractCheck check = null) {
         super(script, check)
     }
 

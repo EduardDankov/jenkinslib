@@ -2,18 +2,17 @@ package dev.dankov.pipeline.pipe
 
 import com.cloudbees.groovy.cps.NonCPS
 
-enum PythonCheck {
+enum PythonCheck extends AbstractCheck {
     LINT('Lint'),
     UNIT('Unit Tests'),
     INTEGRATION('Integration Tests'),
     BUILD('Build'),
     HEALTH('Health')
 
-    private final String checkName
     private static final PythonCheck[] VALUES = values()
 
     PythonCheck(String checkName) {
-        this.checkName = checkName
+        super(checkName)
     }
 
     @NonCPS
