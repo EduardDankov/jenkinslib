@@ -1,6 +1,6 @@
 package dev.dankov.pipeline.stage
 
-import dev.dankov.pipeline.pipe.AbstractCheck
+import dev.dankov.pipeline.pipe.PullRequestStatusCheck
 import dev.dankov.pipeline.utils.GitUtils
 import org.kohsuke.github.GHCheckRun.Conclusion
 import org.kohsuke.github.GHCheckRun.Status
@@ -10,7 +10,7 @@ abstract class AbstractStage implements Serializable {
     protected final def script = null
     protected final String CHECK_NAME = null
 
-    public AbstractStage(def script, AbstractCheck check) {
+    public AbstractStage(def script, PullRequestStatusCheck check) {
         Objects.requireNonNull(script)
         this.script = script
 

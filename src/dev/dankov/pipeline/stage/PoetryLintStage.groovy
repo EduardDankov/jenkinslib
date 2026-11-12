@@ -1,10 +1,10 @@
 package dev.dankov.pipeline.stage
 
-import dev.dankov.pipeline.pipe.AbstractCheck
+import dev.dankov.pipeline.pipe.PullRequestStatusCheck
 import dev.dankov.pipeline.utils.PoetryUtils
 
 class PoetryLintStage extends AbstractStage implements Serializable {
-    public PoetryLintStage(def script, AbstractCheck check = null) {
+    public PoetryLintStage(def script, PullRequestStatusCheck check = null) {
         super(script, check)
     }
 

@@ -1,9 +1,9 @@
 package dev.dankov.pipeline.stage
 
-import dev.dankov.pipeline.pipe.AbstractCheck
+import dev.dankov.pipeline.pipe.PullRequestStatusCheck
 
 class WorkspaceInitializationStage extends AbstractStage implements Serializable {
-    public WorkspaceInitializationStage(def script, AbstractCheck check = null) {
+    public WorkspaceInitializationStage(def script, PullRequestStatusCheck check = null) {
         super(script, check)
     }
 

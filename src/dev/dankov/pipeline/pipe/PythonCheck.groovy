@@ -2,7 +2,7 @@ package dev.dankov.pipeline.pipe
 
 import com.cloudbees.groovy.cps.NonCPS
 
-enum PythonCheck extends AbstractCheck {
+enum PythonCheck implements PullRequestStatusCheck {
     LINT('Lint'),
     UNIT('Unit Tests'),
     INTEGRATION('Integration Tests'),
