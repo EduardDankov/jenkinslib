@@ -5,7 +5,7 @@ import com.cloudbees.groovy.cps.NonCPS
 enum PythonCheck {
     LINT('Lint'),
     UNIT('Unit Tests'),
-    INTEGRATION('Integration Tests'),,
+    INTEGRATION('Integration Tests'),
     BUILD('Build'),
     HEALTH('Health')
 

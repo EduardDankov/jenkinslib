@@ -18,6 +18,18 @@ abstract class AbstractStage implements Serializable {
 
     AbstractStage run() {
         this.script.ACTIVE_STAGE = this
+        if (this.CHECK_NAME != null) {
+            this.script.echo "Updating status check '${this.CHECK_NAME}' as in progress."
+            def gitUtils = new GitUtils(this.script)
+            gitUtils.publishGitHubCheck(
+                this.script.params.OWNER,
+                this.script.params.REPOSITORY,
+                this.script.COMMIT_SHA,
+                this.CHECK_NAME,
+                'IN_PROGRESS',
+                'Validation passed'
+            )
+        }
     }
 
     void pass() {
