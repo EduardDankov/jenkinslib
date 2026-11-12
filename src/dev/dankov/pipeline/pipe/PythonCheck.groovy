@@ -12,7 +12,7 @@ enum PythonCheck implements PullRequestStatusCheck {
     private static final PythonCheck[] VALUES = values()
 
     PythonCheck(String checkName) {
-        super(checkName)
+        this.checkName = checkName
     }
 
     @NonCPS
