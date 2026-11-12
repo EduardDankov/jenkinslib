@@ -31,7 +31,7 @@ abstract class AbstractStage implements Serializable {
                 this.CHECK_NAME,
                 'Validation in progress',
                 Status.IN_PROGRESS,
-                Conclusion.ACTION_REQUIRED
+                Conclusion.NEUTRAL
             )
         }
     }
