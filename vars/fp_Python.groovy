@@ -73,6 +73,7 @@ def call() {
         } catch (Exception e) {
             echo "Pipeline failed with error: ${e}"
             currentBuild.result = 'FAILURE'
+            ACTIVE_STAGE.fail(e.getMessage())
             throw e
         } finally {
             if (REQUIRES_DOCKER_CLEANUP) {
