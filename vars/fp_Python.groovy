@@ -13,7 +13,7 @@ def call() {
             string(name: 'REPOSITORY', defaultValue: 'sample-poetry', description: 'Repository name'),
             string(name: 'BRANCH', defaultValue: 'develop', description: 'Branch name'),
 
-            choice(name: 'PIPELINE_RUN_MODE', choices: RunMode.values() as List, description: 'Pipeline run mode')
+            choice(name: 'RUN_MODE', choices: RunMode.values() as List, description: 'Pipeline run mode')
         ])
     ])
 
