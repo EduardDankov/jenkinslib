@@ -14,7 +14,7 @@ abstract class AbstractStage implements Serializable {
         Objects.requireNonNull(script)
         this.script = script
 
-        if (check != null && !check.isEmpty()) {
+        if (check != null) {
             this.CHECK_NAME = "${this.script.STACK}: ${check}"
         }
     }
