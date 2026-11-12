@@ -17,7 +17,7 @@ def call() {
         ])
     ])
 
-    RunMode RUN_MODE = RunMode.fromString(params.PIPELINE_RUN_MODE)
+    RunMode RUN_MODE = RunMode.fromString(params.RUN_MODE)
     String BUILD_TAG = UUID.randomUUID().toString()
     Boolean REQUIRES_DOCKER_CLEANUP = true
 
