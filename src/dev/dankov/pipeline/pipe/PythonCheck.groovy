@@ -9,17 +9,17 @@ enum PythonCheck {
     BUILD('Build'),
     HEALTH('Health')
 
-    private final String check
+    private final String checkName
     private static final PythonCheck[] VALUES = values()
 
-    PythonCheck(String check) {
-        this.check = check
+    PythonCheck(String checkName) {
+        this.checkName = checkName
     }
 
     @NonCPS
-    public static PythonCheck fromString(String mode) {
+    public static PythonCheck fromString(String checkName) {
         for (PythonCheck pythonCheck : VALUES) {
-            if (pythonCheck.check == check) {
+            if (pythonCheck.checkName == checkName) {
                 return pythonCheck
             }
         }

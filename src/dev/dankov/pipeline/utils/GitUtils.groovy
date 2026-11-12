@@ -30,7 +30,7 @@ class GitUtils extends AbstractUtils implements Serializable {
     }
 
     @NonCPS
-    def publishGitHubCheck(String owner, String repo, String commitSha, String checkName, String conclusion, String summary) {
+    def publishGitHubCheck(String owner, String repo, String commitSha, String checkName, String summary, Status status, Conclusion conclusion) {
         def run = this.script.currentBuild.rawBuild
         def creds = CredentialsProvider.findCredentialById('GH_APP', GitHubAppCredentials.class, run)
         
@@ -38,8 +38,8 @@ class GitUtils extends AbstractUtils implements Serializable {
         try {
             github.getRepository("${owner}/${repo}")
                 .createCheckRun("${checkName}", commitSha)
-                .withStatus(Status.COMPLETED)
-                .withConclusion(Conclusion.valueOf(conclusion))
+                .withStatus(status)
+                .withConclusion(conclusion)
                 .withDetailsURL(this.script.env.BUILD_URL)
                 .add(new Output(summary, summary))
                 .create()

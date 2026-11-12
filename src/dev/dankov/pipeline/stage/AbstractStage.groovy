@@ -1,6 +1,8 @@
 package dev.dankov.pipeline.stage
 
 import dev.dankov.pipeline.utils.GitUtils
+import org.kohsuke.github.GHCheckRun.Conclusion
+import org.kohsuke.github.GHCheckRun.Status
 import java.util.Objects
 
 abstract class AbstractStage implements Serializable {
@@ -26,8 +28,9 @@ abstract class AbstractStage implements Serializable {
                 this.script.params.REPOSITORY,
                 this.script.COMMIT_SHA,
                 this.CHECK_NAME,
-                'IN_PROGRESS',
-                'Validation passed'
+                'Validation in progress',
+                Status.IN_PROGRESS,
+                Conclusion.ACTION_REQUIRED
             )
         }
     }
@@ -41,8 +44,9 @@ abstract class AbstractStage implements Serializable {
                 this.script.params.REPOSITORY,
                 this.script.COMMIT_SHA,
                 this.CHECK_NAME,
-                'SUCCESS',
-                'Validation passed'
+                'Validation passed',
+                Status.COMPLETED,
+                Conclusion.SUCCESS
             )
         }
     }
@@ -56,8 +60,9 @@ abstract class AbstractStage implements Serializable {
                 this.script.params.REPOSITORY,
                 this.script.COMMIT_SHA,
                 this.CHECK_NAME,
-                'FAILURE',
-                "Validation failed: ${reason}"
+                "Validation failed: ${reason}",
+                Status.COMPLETED,
+                Conclusion.FAILURE
             )
         }
     }
